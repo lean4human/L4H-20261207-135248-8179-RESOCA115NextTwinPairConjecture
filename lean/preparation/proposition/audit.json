@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is excluded, both full layers must return, and finitely supported initial states can develop a nonzero background during the cycle.",
+      "clause": "finite-period",
+      "conclusion": "The period predicate requires a positive return of both layers of one initial pair, with every strictly smaller positive return ruled out. Different period values may be realized by different configurations.",
+      "definitions": "The pair of functions on ℤ stores past and current bits. Taking XOR with the old past bit implements (1), and ¬center ∨ (left ∧ ¬right) has outputs 0,1,1,1,0,0,1,1 on neighborhoods 111 through 000 as in Table 1.",
+      "dependencies": "The frozen target uses Mathlib function iteration, Boolean XOR, finite sets of lattice sites and natural-number arithmetic. No theorem establishing a period or a conjecture appears as a premise.",
+      "hypotheses": "Both initial layers are finite: a lattice site belongs to the support exactly when its past or its current bit is true. The union being finite is equivalent to finiteness of each layer; later layers need not have finite support.",
+      "nonvacuity": "The all-zero pair is an allowed initial condition. Under Table 1 its uniform layers traverse the background cycle of length three, which gives period three.",
+      "quantifiers": "A natural p is a period if it is positive and there exists one finite initial configuration which returns after p steps and after no smaller positive number of steps.",
+      "scope_and_credit": "Formenti and Kamilya give the common automaton in equation (1) and Table 1 and define the finite-configuration period spectrum in section 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p odd the numerator 9−3(−1)^p is 12, so the offset is 6; at p even it is 6 and the offset is 3. Endpoint tests exclude p and r from the forbidden interior.",
+      "clause": "question",
+      "conclusion": "Identify the immediate successor of each twin pair, including the absence of intermediate starting values.",
+      "definitions": "The pair of functions on ℤ stores past and current bits. Taking XOR with the old past bit implements (1), and ¬center ∨ (left ∧ ¬right) has outputs 0,1,1,1,0,0,1,1 on neighborhoods 111 through 000 as in Table 1.",
+      "dependencies": "The frozen target uses Mathlib function iteration, Boolean XOR, finite sets of lattice sites and natural-number arithmetic. No theorem establishing a period or a conjecture appears as a premise.",
+      "hypotheses": "Both initial layers are finite: a lattice site belongs to the support exactly when its past or its current bit is true. The union being finite is equivalent to finiteness of each layer; later layers need not have finite support.",
+      "nonvacuity": "For the observed lower member p=3 the formula gives r=12, consistent with the pairs (3,6) and (12,15) in the paper. The target requires this immediate-successor property uniformly.",
+      "quantifiers": "For every lower twin p, the predicted r is obtained from the printed parity formula. Both r and r+3 must be periods, r must exceed p, and no lower twin b lies strictly between p and r.",
+      "scope_and_credit": "The authors state Conjecture 1 and explain that Proposition 2 produces only one period. Their general next-pair assertion is explicitly conjectural.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "af4c90395b89cb790e16c9a59defc67c7f8cc4a8574485b818ee7936d6d4c52f",
+  "repository": "lean4human/L4H-20261207-135248-8179-RESOCA115NextTwinPairConjecture",
+  "reviewer_operation": "site-review-LXZQNnBq7xAm2ZtN0HdGs3noskTz2SgbwK_kVQxuoTQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The operative sentence is taken from the specified clause of §3 on page 98; its model terms refer to equation (1), Table 1 and the definition of a period at the start of §3. Both initial layers are finite: a lattice site belongs to the support exactly when its past or its current bit is true. The union being finite is equivalent to finiteness of each layer; later layers need not have finite support. The period predicate requires a positive return of both layers of one initial pair, with every strictly smaller positive return ruled out. Different period values may be realized by different configurations. For every lower twin p, the predicted r is obtained from the printed parity formula. Both r and r+3 must be periods, r must exceed p, and no lower twin b lies strictly between p and r. At p odd the numerator 9−3(−1)^p is 12, so the offset is 6; at p even it is 6 and the offset is 3. Endpoint tests exclude p and r from the forbidden interior.",
+  "source_digest": "ef54c8b524112e86611297bf44cf8e3d2a94d12f53f25294ec77ca65c76efbc6",
+  "target_id": "proposition"
+}
