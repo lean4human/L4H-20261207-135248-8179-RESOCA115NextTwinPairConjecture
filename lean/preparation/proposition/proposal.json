@@ -1,0 +1,82 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Start with two Boolean layers on the integer line, each zero off a finite set. The new past layer is the current layer. At each site the new current bit is the old past bit XOR the rule-115 output on its current three-cell neighborhood (Table 1). A period is a least positive return time of the entire pair for at least one such initial configuration.",
+      "id": "finite-period",
+      "lean_fragment": "let C := (ℤ → Bool) × (ℤ → Bool)\nlet step : C → C := fun s =>\n  (s.2, fun i => Bool.xor (s.1 i) (!(s.2 i) || (s.2 (i - 1) && !(s.2 (i + 1)))))\nlet period : ℕ → Prop := fun p =>\n  0 < p ∧ ∃ s : C, Set.Finite {i : ℤ | s.1 i = true ∨ s.2 i = true} ∧\n    step^[p] s = s ∧ ∀ j : ℕ, 0 < j → j < p → step^[j] s ≠ s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If p and p + 3 are periods, is the next twin pair, ordered by its smaller member, (r, r + 3) with r = 2p + (9 − 3(−1)^p)/2? This requires that r and r + 3 are periods and that no twin pair begins strictly between p and r.",
+      "id": "question",
+      "lean_fragment": "let twins : ℕ → Prop := fun p => period p ∧ period (p + 3)\n∀ p : ℕ, twins p →\n  let r := 2 * p + (if p % 2 = 0 then 3 else 6)\n  p < r ∧ twins r ∧ ∀ b : ℕ, p < b → b < r → ¬ twins b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-000acdcb9d535037f5eadb6e8b655afc47924ab2",
+  "reading": {
+    "en": {
+      "contribution": "If p and p + 3 are periods, is the next twin pair, ordered by its smaller member, (r, r + 3) with r = 2p + (9 − 3(−1)^p)/2? This requires that r and r + 3 are periods and that no twin pair begins strictly between p and r.",
+      "credit": "The authors state Conjecture 1 and explain that Proposition 2 produces only one period. Their general next-pair assertion is explicitly conjectural.",
+      "motivation": "Identify the immediate successor of each twin pair, including the absence of intermediate starting values.",
+      "statement": "If p and p + 3 are periods, is the next twin pair, ordered by its smaller member, (r, r + 3) with r = 2p + (9 − 3(−1)^p)/2? This requires that r and r + 3 are periods and that no twin pair begins strictly between p and r.",
+      "title": "Formenti–Kamilya Conjecture 1 on the next twin pair of periods of reversible elementary second order cellular automaton 115"
+    },
+    "zh": {
+      "contribution": "若 p 和 p + 3 均为周期，按较小成员从小到大排列的下一对孪生周期是否为 (r, r + 3)，其中 r = 2p + (9 − 3(−1)^p)/2？要求 r 与 r + 3 均为周期，并且 p 与 r 之间没有其他孪生对的起点。",
+      "credit": "作者标为猜想 1，并指出命题 2 只能产生一个周期。文中没有给出下一对孪生周期公式的证明。",
+      "motivation": "确定每对孪生周期的紧后继，并判定区间内部是否还有孪生周期对的起点。",
+      "statement": "若 p 和 p + 3 均为周期，按较小成员从小到大排列的下一对孪生周期是否为 (r, r + 3)，其中 r = 2p + (9 − 3(−1)^p)/2？要求 r 与 r + 3 均为周期，并且 p 与 r 之间没有其他孪生对的起点。",
+      "title": "Formenti–Kamilya 猜想 1：可逆初等二阶元胞自动机 115的下一对孪生周期"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-135248-8179-RESOCA115NextTwinPairConjecture",
+  "review_scope": {
+    "boundary_cases": "At p odd the numerator 9−3(−1)^p is 12, so the offset is 6; at p even it is 6 and the offset is 3. Endpoint tests exclude p and r from the forbidden interior.",
+    "correspondence": {
+      "conclusion": "For every lower twin p, the predicted r is obtained from the printed parity formula. Both r and r+3 must be periods, r must exceed p, and no lower twin b lies strictly between p and r.",
+      "correspondence": "The period predicate requires a positive return of both layers of one initial pair, with every strictly smaller positive return ruled out. Different period values may be realized by different configurations. For every lower twin p, the predicted r is obtained from the printed parity formula. Both r and r+3 must be periods, r must exceed p, and no lower twin b lies strictly between p and r.",
+      "definitions": "The pair of functions on ℤ stores past and current bits. Taking XOR with the old past bit implements (1), and ¬center ∨ (left ∧ ¬right) has outputs 0,1,1,1,0,0,1,1 on neighborhoods 111 through 000 as in Table 1.",
+      "hypotheses": "Both initial layers are finite: a lattice site belongs to the support exactly when its past or its current bit is true. The union being finite is equivalent to finiteness of each layer; later layers need not have finite support.",
+      "reviewer": "site-review-LXZQNnBq7xAm2ZtN0HdGs3noskTz2SgbwK_kVQxuoTQ",
+      "scope": "The authors state Conjecture 1 and explain that Proposition 2 produces only one period. Their general next-pair assertion is explicitly conjectural.",
+      "source_statement": "The operative sentence is taken from the specified clause of §3 on page 98; its model terms refer to equation (1), Table 1 and the definition of a period at the start of §3."
+    },
+    "dependencies": "The frozen target uses Mathlib function iteration, Boolean XOR, finite sets of lattice sites and natural-number arithmetic. No theorem establishing a period or a conjecture appears as a premise.",
+    "domains": "The lattice coordinate is an integer, cell values are Boolean, and periods are positive naturals realized by a pair with finite initial support. For every lower twin p, the predicted r is obtained from the printed parity formula. Both r and r+3 must be periods, r must exceed p, and no lower twin b lies strictly between p and r.",
+    "nonvacuity": "For the observed lower member p=3 the formula gives r=12, consistent with the pairs (3,6) and (12,15) in the paper. The target requires this immediate-successor property uniformly.",
+    "preparer": "site-publication-000acdcb9d535037f5eadb6e8b655afc47924ab2",
+    "reviewer": "site-review-LXZQNnBq7xAm2ZtN0HdGs3noskTz2SgbwK_kVQxuoTQ",
+    "source_sha256": "ef54c8b524112e86611297bf44cf8e3d2a94d12f53f25294ec77ca65c76efbc6",
+    "target_digest": "1e90cced2862bf2e1e235fb5e78bd9c00acd430f2b717e95dc6ad851e4b38556"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Enrico Formenti",
+      "Supreeti Kamilya"
+    ],
+    "locator": "§3, p. 98, Conjecture 1 and the formula immediately below it.",
+    "path": "README.md",
+    "prior_credit": "The authors state Conjecture 1 and explain that Proposition 2 produces only one period. Their general next-pair assertion is explicitly conjectural.",
+    "revision": "000acdcb9d535037f5eadb6e8b655afc47924ab2",
+    "sha256": "ef54c8b524112e86611297bf44cf8e3d2a94d12f53f25294ec77ca65c76efbc6"
+  },
+  "source_digest": "ef54c8b524112e86611297bf44cf8e3d2a94d12f53f25294ec77ca65c76efbc6",
+  "sources": {
+    "README.md": {
+      "sha256": "ef54c8b524112e86611297bf44cf8e3d2a94d12f53f25294ec77ca65c76efbc6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet C := (ℤ → Bool) × (ℤ → Bool)\nlet step : C → C := fun s =>\n  (s.2, fun i => Bool.xor (s.1 i) (!(s.2 i) || (s.2 (i - 1) && !(s.2 (i + 1)))))\nlet period : ℕ → Prop := fun p =>\n  0 < p ∧ ∃ s : C, Set.Finite {i : ℤ | s.1 i = true ∨ s.2 i = true} ∧\n    step^[p] s = s ∧ ∀ j : ℕ, 0 < j → j < p → step^[j] s ≠ s\nlet twins : ℕ → Prop := fun p => period p ∧ period (p + 3)\n∀ p : ℕ, twins p →\n  let r := 2 * p + (if p % 2 = 0 then 3 else 6)\n  p < r ∧ twins r ∧ ∀ b : ℕ, p < b → b < r → ¬ twins b\n)\n",
+    "state": "preparing",
+    "target_digest": "1e90cced2862bf2e1e235fb5e78bd9c00acd430f2b717e95dc6ad851e4b38556"
+  },
+  "target_id": "proposition"
+}
