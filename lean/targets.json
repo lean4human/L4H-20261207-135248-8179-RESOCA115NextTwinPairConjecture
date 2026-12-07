@@ -24,6 +24,30 @@
           "value": "确定每对孪生周期的紧后继，并判定区间内部是否还有孪生周期对的起点。"
         }
       },
+      "review": {
+        "boundary_cases": "At p odd the numerator 9−3(−1)^p is 12, so the offset is 6; at p even it is 6 and the offset is 3. Endpoint tests exclude p and r from the forbidden interior.",
+        "correspondence": {
+          "conclusion": "For every lower twin p, the predicted r is obtained from the printed parity formula. Both r and r+3 must be periods, r must exceed p, and no lower twin b lies strictly between p and r.",
+          "correspondence": "The period predicate requires a positive return of both layers of one initial pair, with every strictly smaller positive return ruled out. Different period values may be realized by different configurations. For every lower twin p, the predicted r is obtained from the printed parity formula. Both r and r+3 must be periods, r must exceed p, and no lower twin b lies strictly between p and r.",
+          "definitions": "The pair of functions on ℤ stores past and current bits. Taking XOR with the old past bit implements (1), and ¬center ∨ (left ∧ ¬right) has outputs 0,1,1,1,0,0,1,1 on neighborhoods 111 through 000 as in Table 1.",
+          "hypotheses": "Both initial layers are finite: a lattice site belongs to the support exactly when its past or its current bit is true. The union being finite is equivalent to finiteness of each layer; later layers need not have finite support.",
+          "reviewer": "site-review-LXZQNnBq7xAm2ZtN0HdGs3noskTz2SgbwK_kVQxuoTQ",
+          "scope": "The authors state Conjecture 1 and explain that Proposition 2 produces only one period. Their general next-pair assertion is explicitly conjectural.",
+          "source_statement": "The operative sentence is taken from the specified clause of §3 on page 98; its model terms refer to equation (1), Table 1 and the definition of a period at the start of §3."
+        },
+        "dependencies": "The frozen target uses Mathlib function iteration, Boolean XOR, finite sets of lattice sites and natural-number arithmetic. No theorem establishing a period or a conjecture appears as a premise.",
+        "domains": "The lattice coordinate is an integer, cell values are Boolean, and periods are positive naturals realized by a pair with finite initial support. For every lower twin p, the predicted r is obtained from the printed parity formula. Both r and r+3 must be periods, r must exceed p, and no lower twin b lies strictly between p and r.",
+        "evidence": {
+          "audit_sha256": "9b2d8dd724a795ba9eb3ba89b0e78fbbe61514ab13b5df2d8c214cdd2ce8f7f4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "af4c90395b89cb790e16c9a59defc67c7f8cc4a8574485b818ee7936d6d4c52f"
+        },
+        "nonvacuity": "For the observed lower member p=3 the formula gives r=12, consistent with the pairs (3,6) and (12,15) in the paper. The target requires this immediate-successor property uniformly.",
+        "preparer": "site-publication-000acdcb9d535037f5eadb6e8b655afc47924ab2",
+        "reviewer": "site-review-LXZQNnBq7xAm2ZtN0HdGs3noskTz2SgbwK_kVQxuoTQ",
+        "source_sha256": "ef54c8b524112e86611297bf44cf8e3d2a94d12f53f25294ec77ca65c76efbc6",
+        "target_digest": "1e90cced2862bf2e1e235fb5e78bd9c00acd430f2b717e95dc6ad851e4b38556"
+      },
       "source": {
         "authors": [
           "Enrico Formenti",
@@ -35,7 +59,7 @@
         "revision": "000acdcb9d535037f5eadb6e8b655afc47924ab2",
         "sha256": "ef54c8b524112e86611297bf44cf8e3d2a94d12f53f25294ec77ca65c76efbc6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1e90cced2862bf2e1e235fb5e78bd9c00acd430f2b717e95dc6ad851e4b38556"
     }
   }
