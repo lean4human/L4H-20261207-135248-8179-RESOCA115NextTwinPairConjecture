@@ -9,5 +9,34 @@
   "harness_revision": "66556b0dfdcccd410e160362aab8b2c16217be07",
   "repository": "lean4human/L4H-20261207-135248-8179-RESOCA115NextTwinPairConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "If p and p + 3 are periods, is the next twin pair, ordered by its smaller member, (r, r + 3) with r = 2p + (9 − 3(−1)^p)/2? This requires that r and r + 3 are periods and that no twin pair begins strictly between p and r.",
+          "title": "Formenti–Kamilya Conjecture 1 on the next twin pair of periods of reversible elementary second order cellular automaton 115",
+          "value": "Identify the immediate successor of each twin pair, including the absence of intermediate starting values."
+        },
+        "zh": {
+          "statement": "若 p 和 p + 3 均为周期，按较小成员从小到大排列的下一对孪生周期是否为 (r, r + 3)，其中 r = 2p + (9 − 3(−1)^p)/2？要求 r 与 r + 3 均为周期，并且 p 与 r 之间没有其他孪生对的起点。",
+          "title": "Formenti–Kamilya 猜想 1：可逆初等二阶元胞自动机 115的下一对孪生周期",
+          "value": "确定每对孪生周期的紧后继，并判定区间内部是否还有孪生周期对的起点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Enrico Formenti",
+          "Supreeti Kamilya"
+        ],
+        "locator": "§3, p. 98, Conjecture 1 and the formula immediately below it.",
+        "path": "README.md",
+        "prior_credit": "The authors state Conjecture 1 and explain that Proposition 2 produces only one period. Their general next-pair assertion is explicitly conjectural.",
+        "revision": "000acdcb9d535037f5eadb6e8b655afc47924ab2",
+        "sha256": "ef54c8b524112e86611297bf44cf8e3d2a94d12f53f25294ec77ca65c76efbc6"
+      },
+      "state": "preparing",
+      "target_digest": "1e90cced2862bf2e1e235fb5e78bd9c00acd430f2b717e95dc6ad851e4b38556"
+    }
+  }
 }
